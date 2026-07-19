@@ -1,0 +1,23 @@
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Local environment variables
+.env
+
+# SQLite database files generated during development
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated reports
+reports/*.csv
+reports/*.xlsx
+reports/*.pdf
+
+# Local server logs
+*.log

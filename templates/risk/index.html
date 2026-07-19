@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Risk Prediction - SAMS{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h1 class="h3 mb-1">Academic Risk Prediction</h1>
+    <p class="text-secondary mb-0">
+        A Logistic Regression model (scikit-learn) predicts each student's risk level
+        from their average marks and average attendance.
+        {% if accuracy is not none %}
+            Model test accuracy on synthetic validation data:
+            <strong>{{ accuracy }}%</strong>.
+        {% endif %}
+    </p>
+</div>
+
+<div class="table-responsive bg-white border rounded">
+    <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+            <tr>
+                <th>Student</th>
+                <th>Department</th>
+                <th>Avg Marks</th>
+                <th>Avg Attendance</th>
+                <th>Risk Level</th>
+                <th>Confidence</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in predictions %}
+                <tr>
+                    <td>{{ row.student_name }}</td>
+                    <td>{{ row.department }}</td>
+                    <td>{{ row.average_marks }}</td>
+                    <td>{{ row.average_attendance }}</td>
+                    <td>
+                        <span class="badge {{ 'bg-danger' if row.risk_level == 'High' else ('bg-warning text-dark' if row.risk_level == 'Medium' else 'bg-success') }}">
+                            {{ row.risk_level }}
+                        </span>
+                    </td>
+                    <td>{{ row.confidence }}%</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td class="text-center text-secondary py-4" colspan="6">
+                        No students with both marks and attendance yet.
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

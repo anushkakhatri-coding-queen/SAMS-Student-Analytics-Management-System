@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}{{ form_title }} - SAMS{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="h3 mb-0">{{ form_title }}</h1>
+            <a class="btn btn-outline-secondary" href="{{ url_for('students.list_students') }}">Back</a>
+        </div>
+
+        <form class="bg-white border rounded p-4" method="post" novalidate>
+            <div class="mb-3">
+                <label class="form-label" for="name">Full Name</label>
+                <input
+                    class="form-control"
+                    id="name"
+                    name="name"
+                    type="text"
+                    value="{{ student.name if student else '' }}"
+                    required
+                >
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" for="email">Email</label>
+                <input
+                    class="form-control"
+                    id="email"
+                    name="email"
+                    type="email"
+                    value="{{ student.email if student else '' }}"
+                    required
+                >
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" for="phone">Phone</label>
+                <input
+                    class="form-control"
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    value="{{ student.phone if student else '' }}"
+                >
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" for="department">Department</label>
+                <input
+                    class="form-control"
+                    id="department"
+                    name="department"
+                    type="text"
+                    value="{{ student.department if student else '' }}"
+                    required
+                >
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label" for="semester">Semester</label>
+                <input
+                    class="form-control"
+                    id="semester"
+                    name="semester"
+                    type="number"
+                    min="1"
+                    max="8"
+                    value="{{ student.semester if student else '' }}"
+                    required
+                >
+            </div>
+
+            <button class="btn btn-primary" type="submit">{{ submit_label }}</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

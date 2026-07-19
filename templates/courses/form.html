@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}{{ form_title }} - SAMS{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="h3 mb-0">{{ form_title }}</h1>
+            <a class="btn btn-outline-secondary" href="{{ url_for('courses.list_courses') }}">Back</a>
+        </div>
+
+        <form class="bg-white border rounded p-4" method="post" novalidate>
+            <div class="mb-3">
+                <label class="form-label" for="course_name">Course Name</label>
+                <input
+                    class="form-control"
+                    id="course_name"
+                    name="course_name"
+                    type="text"
+                    value="{{ course.course_name if course else '' }}"
+                    required
+                >
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label" for="credits">Credits</label>
+                <input
+                    class="form-control"
+                    id="credits"
+                    name="credits"
+                    type="number"
+                    min="1"
+                    value="{{ course.credits if course else '' }}"
+                    required
+                >
+            </div>
+
+            <button class="btn btn-primary" type="submit">{{ submit_label }}</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

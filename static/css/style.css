@@ -1,0 +1,13 @@
+body {
+    background: #f6f8fb;
+    color: #1f2937;
+}
+
+.sams-welcome {
+    max-width: 760px;
+}
+
+.table td,
+.table th {
+    white-space: nowrap;
+}

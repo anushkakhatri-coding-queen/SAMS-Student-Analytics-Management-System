@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}{{ student.name }} - SAMS{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+        <h1 class="h3 mb-1">{{ student.name }}</h1>
+        <p class="text-secondary mb-0">Student details</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-secondary" href="{{ url_for('students.list_students') }}">Back</a>
+        <a
+            class="btn btn-primary"
+            href="{{ url_for('students.edit_student', student_id=student.student_id) }}"
+        >Edit</a>
+    </div>
+</div>
+
+<dl class="row bg-white border rounded p-4">
+    <dt class="col-sm-3">Student ID</dt>
+    <dd class="col-sm-9">{{ student.student_id }}</dd>
+
+    <dt class="col-sm-3">Email</dt>
+    <dd class="col-sm-9">{{ student.email }}</dd>
+
+    <dt class="col-sm-3">Phone</dt>
+    <dd class="col-sm-9">{{ student.phone or "Not provided" }}</dd>
+
+    <dt class="col-sm-3">Department</dt>
+    <dd class="col-sm-9">{{ student.department }}</dd>
+
+    <dt class="col-sm-3">Semester</dt>
+    <dd class="col-sm-9">{{ student.semester }}</dd>
+</dl>
+
+<form
+    method="post"
+    action="{{ url_for('students.remove_student', student_id=student.student_id) }}"
+    onsubmit="return confirm('Delete this student? This action cannot be undone.');"
+>
+    <button class="btn btn-danger" type="submit">Delete Student</button>
+</form>
+{% endblock %}

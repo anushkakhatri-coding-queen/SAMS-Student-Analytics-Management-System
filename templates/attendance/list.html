@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Attendance - SAMS{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+        <h1 class="h3 mb-1">Attendance</h1>
+        <p class="text-secondary mb-0">Record and manage student attendance per course.</p>
+    </div>
+    <a class="btn btn-primary" href="{{ url_for('attendance.add_attendance') }}">Record Attendance</a>
+</div>
+
+<form class="row g-2 mb-4" method="get" action="{{ url_for('attendance.list_attendance') }}">
+    <div class="col-md-10">
+        <label class="form-label visually-hidden" for="q">Search attendance</label>
+        <input
+            class="form-control"
+            type="search"
+            id="q"
+            name="q"
+            value="{{ search_query }}"
+            placeholder="Search by student name or course name"
+        >
+    </div>
+    <div class="col-md-2 d-grid">
+        <button class="btn btn-outline-primary" type="submit">Search</button>
+    </div>
+</form>
+
+<div class="table-responsive bg-white border rounded">
+    <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+            <tr>
+                <th>ID</th>
+                <th>Student</th>
+                <th>Course</th>
+                <th>Attendance %</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in attendance_records %}
+                <tr>
+                    <td>{{ record.attendance_id }}</td>
+                    <td>{{ record.student_name }}</td>
+                    <td>{{ record.course_name }}</td>
+                    <td>
+                        <span class="badge {{ 'bg-danger' if record.attendance_percentage < 75 else 'bg-success' }}">
+                            {{ record.attendance_percentage }}%
+                        </span>
+                    </td>
+                    <td class="text-end">
+                        <a
+                            class="btn btn-sm btn-outline-primary"
+                            href="{{ url_for('attendance.edit_attendance', attendance_id=record.attendance_id) }}"
+                        >Edit</a>
+                        <form
+                            class="d-inline"
+                            method="post"
+                            action="{{ url_for('attendance.remove_attendance', attendance_id=record.attendance_id) }}"
+                            onsubmit="return confirm('Delete this attendance record?');"
+                        >
+                            <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td class="text-center text-secondary py-4" colspan="5">
+                        No attendance records found.
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

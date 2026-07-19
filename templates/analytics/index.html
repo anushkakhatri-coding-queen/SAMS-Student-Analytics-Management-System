@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics - SAMS{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h1 class="h3 mb-1">Analytics</h1>
+    <p class="text-secondary mb-0">Statistics computed with pandas and numpy from marks and attendance data.</p>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="bg-white border rounded p-3 text-center">
+            <div class="text-secondary small">Mean Marks</div>
+            <div class="h4 mb-0">{{ performance_summary.mean if performance_summary.mean is not none else "-" }}</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="bg-white border rounded p-3 text-center">
+            <div class="text-secondary small">Median Marks</div>
+            <div class="h4 mb-0">{{ performance_summary.median if performance_summary.median is not none else "-" }}</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="bg-white border rounded p-3 text-center">
+            <div class="text-secondary small">Highest Marks</div>
+            <div class="h4 mb-0">{{ performance_summary.highest if performance_summary.highest is not none else "-" }}</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="bg-white border rounded p-3 text-center">
+            <div class="text-secondary small">Lowest Marks</div>
+            <div class="h4 mb-0">{{ performance_summary.lowest if performance_summary.lowest is not none else "-" }}</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="bg-white border rounded p-3 text-center">
+            <div class="text-secondary small">Mode Marks</div>
+            <div class="h4 mb-0">{{ performance_summary.mode if performance_summary.mode is not none else "-" }}</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="bg-white border rounded p-3 text-center">
+            <div class="text-secondary small">Variance</div>
+            <div class="h4 mb-0">{{ performance_summary.variance if performance_summary.variance is not none else "-" }}</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="bg-white border rounded p-3 text-center">
+            <div class="text-secondary small">Std Deviation</div>
+            <div class="h4 mb-0">{{ performance_summary.std_dev if performance_summary.std_dev is not none else "-" }}</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3 d-grid align-items-stretch">
+        <a class="btn btn-outline-primary h-100" href="{{ url_for('dashboard.dashboard_home') }}">
+            View Charts &rarr;
+        </a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <h2 class="h5">Department Report</h2>
+        <div class="table-responsive bg-white border rounded mb-4">
+            <table class="table table-sm mb-0">
+                <thead class="table-light">
+                    <tr><th>Department</th><th>Avg Marks</th><th>Avg Attendance</th><th>Students</th></tr>
+                </thead>
+                <tbody>
+                    {% for row in departments %}
+                        <tr>
+                            <td>{{ row.department }}</td>
+                            <td>{{ row.average_marks }}</td>
+                            <td>{{ row.average_attendance }}</td>
+                            <td>{{ row.student_count }}</td>
+                        </tr>
+                    {% else %}
+                        <tr><td class="text-center text-secondary py-3" colspan="4">No data yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <h2 class="h5">Course Report</h2>
+        <div class="table-responsive bg-white border rounded mb-4">
+            <table class="table table-sm mb-0">
+                <thead class="table-light">
+                    <tr><th>Course</th><th>Avg</th><th>Highest</th><th>Lowest</th><th>Count</th></tr>
+                </thead>
+                <tbody>
+                    {% for row in courses %}
+                        <tr>
+                            <td>{{ row.course_name }}</td>
+                            <td>{{ row.average_marks }}</td>
+                            <td>{{ row.highest_marks }}</td>
+                            <td>{{ row.lowest_marks }}</td>
+                            <td>{{ row.student_count }}</td>
+                        </tr>
+                    {% else %}
+                        <tr><td class="text-center text-secondary py-3" colspan="5">No data yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <h2 class="h5">Attendance Report</h2>
+        <div class="table-responsive bg-white border rounded">
+            <table class="table table-sm mb-0">
+                <thead class="table-light">
+                    <tr><th>Course</th><th>Avg Attendance</th><th>Lowest</th></tr>
+                </thead>
+                <tbody>
+                    {% for row in attendance %}
+                        <tr>
+                            <td>{{ row.course_name }}</td>
+                            <td>{{ row.average_attendance }}</td>
+                            <td>{{ row.lowest_attendance }}</td>
+                        </tr>
+                    {% else %}
+                        <tr><td class="text-center text-secondary py-3" colspan="3">No data yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <h2 class="h5">Top Performers</h2>
+        <div class="table-responsive bg-white border rounded mb-4">
+            <table class="table table-sm mb-0">
+                <thead class="table-light">
+                    <tr><th>Student</th><th>Department</th><th>Avg Marks</th><th>Avg Attendance</th></tr>
+                </thead>
+                <tbody>
+                    {% for row in top_students %}
+                        <tr>
+                            <td>{{ row.student_name }}</td>
+                            <td>{{ row.department }}</td>
+                            <td>{{ row.average_marks }}</td>
+                            <td>{{ row.average_attendance }}</td>
+                        </tr>
+                    {% else %}
+                        <tr><td class="text-center text-secondary py-3" colspan="4">No data yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <h2 class="h5">At-Risk Students</h2>
+        <p class="text-secondary small">Average marks below 50 or average attendance below 75%.</p>
+        <div class="table-responsive bg-white border rounded">
+            <table class="table table-sm mb-0">
+                <thead class="table-light">
+                    <tr><th>Student</th><th>Department</th><th>Avg Marks</th><th>Avg Attendance</th></tr>
+                </thead>
+                <tbody>
+                    {% for row in at_risk %}
+                        <tr class="table-danger">
+                            <td>{{ row.student_name }}</td>
+                            <td>{{ row.department }}</td>
+                            <td>{{ row.average_marks }}</td>
+                            <td>{{ row.average_attendance }}</td>
+                        </tr>
+                    {% else %}
+                        <tr><td class="text-center text-secondary py-3" colspan="4">No at-risk students found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

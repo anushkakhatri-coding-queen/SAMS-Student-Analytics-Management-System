@@ -1,0 +1,22 @@
+# Web framework
+Flask>=3.0,<4.0
+
+# Data analysis and numerical processing
+pandas>=2.2,<3.0
+numpy>=1.26,<3.0
+
+# Charts and visualizations
+plotly>=5.20,<7.0
+matplotlib>=3.8,<4.0
+
+# Optional machine learning module for Phase 9
+scikit-learn>=1.4,<2.0
+
+# Environment configuration support
+python-dotenv>=1.0,<2.0
+
+# Testing support for Phase 10
+pytest>=8.0,<9.0
+
+# Production WSGI server for Phase 11 deployment
+gunicorn>=22.0,<23.0

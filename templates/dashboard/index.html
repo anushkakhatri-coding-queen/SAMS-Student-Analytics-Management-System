@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - SAMS{% endblock %}
+
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2/plotly.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h1 class="h3 mb-1">Dashboard</h1>
+    <p class="text-secondary mb-0">Visual charts built with Plotly from live marks and attendance data.</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="bg-white border rounded p-2">
+            {% if bar_chart %}
+                {{ bar_chart | safe }}
+            {% else %}
+                <p class="text-center text-secondary py-5 mb-0">Add marks to see this chart.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="bg-white border rounded p-2">
+            {% if pie_chart %}
+                {{ pie_chart | safe }}
+            {% else %}
+                <p class="text-center text-secondary py-5 mb-0">Add marks and attendance to see this chart.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="bg-white border rounded p-2">
+            {% if line_chart %}
+                {{ line_chart | safe }}
+            {% else %}
+                <p class="text-center text-secondary py-5 mb-0">Add attendance to see this chart.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="bg-white border rounded p-2">
+            {% if histogram %}
+                {{ histogram | safe }}
+            {% else %}
+                <p class="text-center text-secondary py-5 mb-0">Add marks to see this chart.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-12">
+        <div class="bg-white border rounded p-2">
+            {% if scatter_chart %}
+                {{ scatter_chart | safe }}
+            {% else %}
+                <p class="text-center text-secondary py-5 mb-0">Add marks and attendance to see this chart.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}{{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="sams-welcome">
+    <p class="text-uppercase text-primary fw-semibold mb-2">All Modules</p>
+    <h1 class="display-6 fw-bold">{{ app_name }}</h1>
+    <p class="lead mb-4">
+        Manage students, courses, marks, and attendance, then explore analytics,
+        interactive charts, and a machine-learning risk prediction dashboard.
+    </p>
+
+    <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-primary" href="{{ url_for('students.list_students') }}">Students</a>
+        <a class="btn btn-outline-primary" href="{{ url_for('courses.list_courses') }}">Courses</a>
+        <a class="btn btn-outline-primary" href="{{ url_for('marks.list_marks') }}">Marks</a>
+        <a class="btn btn-outline-primary" href="{{ url_for('attendance.list_attendance') }}">Attendance</a>
+        <a class="btn btn-outline-primary" href="{{ url_for('analytics.analytics_home') }}">Analytics</a>
+        <a class="btn btn-outline-primary" href="{{ url_for('dashboard.dashboard_home') }}">Dashboard</a>
+        <a class="btn btn-outline-primary" href="{{ url_for('risk.risk_home') }}">Risk Prediction</a>
+    </div>
+</section>
+{% endblock %}
